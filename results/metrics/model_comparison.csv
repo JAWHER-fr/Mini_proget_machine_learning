@@ -1,0 +1,6 @@
+model,CV_R2_mean,CV_RMSE_mean,MAE,MSE,RMSE,R2
+"Régression Polynomiale (deg=2, Ridge)",0.8614,2.9191,1.7047,5.0973,2.2577,0.9052
+Random Forest (200 arbres),0.8533,2.9766,1.5534,4.6148,2.1482,0.9142
+"K-Nearest Neighbors (KNN, k=7)",0.8492,3.0289,1.8448,5.7134,2.3903,0.8937
+Régression Linéaire,0.803,3.4777,2.2882,8.3387,2.8877,0.8449
+Arbre de Décision (max_depth=5),0.7823,3.6513,1.9983,7.1602,2.6759,0.8668

@@ -1,0 +1,175 @@
+{
+  "train_size": 318,
+  "test_size": 80,
+  "numeric_features": [
+    "cylinders",
+    "displacement",
+    "horsepower",
+    "weight",
+    "acceleration",
+    "model_year"
+  ],
+  "categorical_features": [
+    "origin"
+  ],
+  "origin_categories": [
+    "europe",
+    "japan",
+    "usa"
+  ],
+  "feature_ranges": {
+    "cylinders": {
+      "min": 3.0,
+      "max": 8.0,
+      "median": 4.0
+    },
+    "displacement": {
+      "min": 68.0,
+      "max": 455.0,
+      "median": 148.5
+    },
+    "horsepower": {
+      "min": 46.0,
+      "max": 230.0,
+      "median": 93.5
+    },
+    "weight": {
+      "min": 1613.0,
+      "max": 5140.0,
+      "median": 2803.5
+    },
+    "acceleration": {
+      "min": 8.0,
+      "max": 24.8,
+      "median": 15.5
+    },
+    "model_year": {
+      "min": 70.0,
+      "max": 82.0,
+      "median": 76.0
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "Régression Polynomiale (deg=2, Ridge)",
+      "CV_R2_mean": 0.8614,
+      "CV_RMSE_mean": 2.9191,
+      "MAE": 1.7047,
+      "MSE": 5.0973,
+      "RMSE": 2.2577,
+      "R2": 0.9052
+    },
+    {
+      "model": "Random Forest (200 arbres)",
+      "CV_R2_mean": 0.8533,
+      "CV_RMSE_mean": 2.9766,
+      "MAE": 1.5534,
+      "MSE": 4.6148,
+      "RMSE": 2.1482,
+      "R2": 0.9142
+    },
+    {
+      "model": "K-Nearest Neighbors (KNN, k=7)",
+      "CV_R2_mean": 0.8492,
+      "CV_RMSE_mean": 3.0289,
+      "MAE": 1.8448,
+      "MSE": 5.7134,
+      "RMSE": 2.3903,
+      "R2": 0.8937
+    },
+    {
+      "model": "Régression Linéaire",
+      "CV_R2_mean": 0.803,
+      "CV_RMSE_mean": 3.4777,
+      "MAE": 2.2882,
+      "MSE": 8.3387,
+      "RMSE": 2.8877,
+      "R2": 0.8449
+    },
+    {
+      "model": "Arbre de Décision (max_depth=5)",
+      "CV_R2_mean": 0.7823,
+      "CV_RMSE_mean": 3.6513,
+      "MAE": 1.9983,
+      "MSE": 7.1602,
+      "RMSE": 2.6759,
+      "R2": 0.8668
+    }
+  ],
+  "best_model_name": "Régression Polynomiale (deg=2, Ridge)",
+  "best_model_metrics": {
+    "model": "Régression Polynomiale (deg=2, Ridge)",
+    "CV_R2_mean": 0.8614,
+    "CV_RMSE_mean": 2.9191,
+    "MAE": 1.7047,
+    "MSE": 5.0973,
+    "RMSE": 2.2577,
+    "R2": 0.9052
+  },
+  "residual_stats": {
+    "mean": -0.101,
+    "std": 2.2555,
+    "min": -8.476,
+    "max": 4.5666
+  },
+  "linear_regression_params": {
+    "intercept": 25.482,
+    "coefficients": {
+      "num__cylinders": -0.279,
+      "num__displacement": 2.0358,
+      "num__horsepower": -0.5448,
+      "num__weight": -5.9121,
+      "num__acceleration": 0.1857,
+      "num__model_year": 2.9708,
+      "cat__origin_japan": -0.2743,
+      "cat__origin_usa": -2.9479
+    }
+  },
+  "polynomial_ridge_params": {
+    "intercept": 21.9683,
+    "alpha": 5.0,
+    "n_poly_features": 44,
+    "top_10_coefficients": [
+      {
+        "feature": "num__weight",
+        "coef": -3.6268
+      },
+      {
+        "feature": "num__model_year",
+        "coef": 3.338
+      },
+      {
+        "feature": "num__horsepower",
+        "coef": -1.8963
+      },
+      {
+        "feature": "num__acceleration cat__origin_usa",
+        "coef": -1.7333
+      },
+      {
+        "feature": "num__displacement",
+        "coef": -1.1863
+      },
+      {
+        "feature": "num__displacement num__model_year",
+        "coef": 1.1401
+      },
+      {
+        "feature": "num__cylinders cat__origin_japan",
+        "coef": 1.1307
+      },
+      {
+        "feature": "num__cylinders^2",
+        "coef": -1.0575
+      },
+      {
+        "feature": "num__weight num__model_year",
+        "coef": -0.9631
+      },
+      {
+        "feature": "num__cylinders num__horsepower",
+        "coef": 0.844
+      }
+    ]
+  }
+}

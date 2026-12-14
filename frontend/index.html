@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoMPG Predictor — Mini-Projet ML (ISI Kef)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="hero">
+      <div class="hero-top">
+        <span class="badge-academic">ISI Kef • L3 Groupe C • Jawher DRIDI • AU 2025-2026</span>
+        <span id="api-status" class="status-pill status-loading">Vérification de l'API…</span>
+      </div>
+      <h1>Prédiction de la Consommation Automobile (Auto MPG)</h1>
+      <p class="subtitle">
+        Application web connectée à l'API Flask déployant notre modèle de
+        <strong>Régression Polynomiale (degré 2, Ridge)</strong> entraîné avec Scikit-learn.
+      </p>
+    </header>
+
+    <main class="grid-layout">
+      <section class="card form-card">
+        <div class="card-header">
+          <h2>Caractéristiques du véhicule</h2>
+          <p>Saisissez les paramètres techniques ou utilisez un profil prédéfini.</p>
+        </div>
+
+        <div class="presets">
+          <span class="presets-label">Exemples rapides :</span>
+          <button type="button" class="btn-preset" data-preset="japan">Citadine Japonaise</button>
+          <button type="button" class="btn-preset" data-preset="europe">Berline Européenne</button>
+          <button type="button" class="btn-preset" data-preset="usa">Muscle Car USA</button>
+        </div>
+
+        <form id="predict-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="origin">Origine du constructeur</label>
+              <select id="origin" name="origin" required>
+                <option value="japan">Japon (japan)</option>
+                <option value="europe">Europe (europe)</option>
+                <option value="usa">États-Unis (usa)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cylinders">Nombre de cylindres</label>
+              <select id="cylinders" name="cylinders" required>
+                <option value="3">3 cylindres</option>
+                <option value="4" selected>4 cylindres</option>
+                <option value="5">5 cylindres</option>
+                <option value="6">6 cylindres</option>
+                <option value="8">8 cylindres</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="weight">
+                Poids du véhicule (lbs)
+                <span class="hint" id="weight-kg-hint">≈ 975 kg</span>
+              </label>
+              <input type="number" id="weight" name="weight" min="1000" max="7000" step="10" value="2150" required />
+              <small>Plage observée : 1613 – 5140 lbs</small>
+            </div>
+
+            <div class="form-group">
+              <label for="horsepower">
+                Puissance moteur (ch)
+                <span class="hint">Optionnel</span>
+              </label>
+              <input type="number" id="horsepower" name="horsepower" min="30" max="400" step="1" value="75" placeholder="Imputé si vide" />
+              <small>Plage observée : 46 – 230 ch</small>
+            </div>
+
+            <div class="form-group">
+              <label for="displacement">Cylindrée (cu. in.)</label>
+              <input type="number" id="displacement" name="displacement" min="40" max="600" step="1" value="97" required />
+              <small>Plage observée : 68 – 455 cu. in.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="acceleration">Accélération 0–60 mph (sec)</label>
+              <input type="number" id="acceleration" name="acceleration" min="5" max="35" step="0.1" value="16.5" required />
+              <small>Plage observée : 8.0 – 24.8 s</small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="model_year">
+                Année du modèle : <strong id="year-display">1981 (81)</strong>
+              </label>
+              <input type="range" id="model_year" name="model_year" min="70" max="82" step="1" value="81" />
+              <div class="range-labels">
+                <span>1970 (70)</span>
+                <span>1976 (76)</span>
+                <span>1982 (82)</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="form-error" class="alert-error hidden"></div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn-primary">
+              Prédire la consommation
+            </button>
+            <button type="reset" id="reset-btn" class="btn-secondary">
+              Réinitialiser
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card result-card">
+        <div class="card-header">
+          <h2>Résultat de la prédiction</h2>
+          <p>Réponse retournée en temps réel par l'API Flask (<code>POST /predict</code>).</p>
+        </div>
+
+        <div id="result-placeholder" class="result-placeholder">
+          <div class="placeholder-icon">⛽</div>
+          <p>Renseignez les caractéristiques du véhicule puis cliquez sur <strong>« Prédire la consommation »</strong>.</p>
+        </div>
+
+        <div id="result-content" class="result-content hidden">
+          <div class="kpi-grid">
+            <div class="kpi-box kpi-primary">
+              <span class="kpi-label">Consommation estimée</span>
+              <span class="kpi-value" id="res-mpg">--</span>
+              <span class="kpi-unit">Miles Per Gallon (MPG)</span>
+            </div>
+            <div class="kpi-box kpi-secondary">
+              <span class="kpi-label">Équivalent métrique</span>
+              <span class="kpi-value" id="res-l100">--</span>
+              <span class="kpi-unit">Litres / 100 km</span>
+            </div>
+          </div>
+
+          <div class="efficiency-row">
+            <span>Efficacité énergétique :</span>
+            <span id="res-badge" class="eff-badge">--</span>
+          </div>
+
+          <div class="gauge-wrapper">
+            <div class="gauge-bar">
+              <div id="gauge-fill" class="gauge-fill" style="width: 0%"></div>
+            </div>
+            <div class="gauge-scale">
+              <span>10 mpg (Élevée)</span>
+              <span>25 mpg</span>
+              <span>45+ mpg (Économique)</span>
+            </div>
+          </div>
+
+          <details class="json-inspector">
+            <summary>Inspecter les échanges JSON (Requête / Réponse API)</summary>
+            <div class="json-blocks">
+              <div>
+                <h4>Requête envoyée</h4>
+                <pre id="json-request">{}</pre>
+              </div>
+              <div>
+                <h4>Réponse reçue</h4>
+                <pre id="json-response">{}</pre>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <section class="card history-card">
+      <div class="card-header row-between">
+        <div>
+          <h2>Historique de comparaison (session)</h2>
+          <p>Comparez plusieurs profils de véhicules testés pendant la démonstration.</p>
+        </div>
+        <button type="button" id="clear-history-btn" class="btn-secondary btn-sm">Effacer</button>
+      </div>
+      <div class="table-responsive">
+        <table id="history-table">
+          <thead>
+            <tr>
+              <th>Origine</th>
+              <th>Cyl.</th>
+              <th>Poids (lbs)</th>
+              <th>Puissance (ch)</th>
+              <th>Année</th>
+              <th>MPG prédit</th>
+              <th>L / 100 km</th>
+              <th>Classe</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr class="empty-row">
+              <td colspan="8">Aucune prédiction effectuée pour le moment.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Mini-Projet Machine Learning • Réalisé par Jawher DRIDI (L3 Groupe C) • Enseignante : Raouia BOUABDALLAH • ISI Kef (2025-2026)
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

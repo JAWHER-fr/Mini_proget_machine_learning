@@ -1,0 +1,120 @@
+{
+  "n_rows": 398,
+  "n_cols": 9,
+  "duplicates": 0,
+  "missing_values": {
+    "mpg": 0,
+    "cylinders": 0,
+    "displacement": 0,
+    "horsepower": 6,
+    "weight": 0,
+    "acceleration": 0,
+    "model_year": 0,
+    "origin": 0,
+    "name": 0
+  },
+  "dtypes": {
+    "mpg": "float64",
+    "cylinders": "int64",
+    "displacement": "float64",
+    "horsepower": "float64",
+    "weight": "int64",
+    "acceleration": "float64",
+    "model_year": "int64",
+    "origin": "str",
+    "name": "str"
+  },
+  "describe": {
+    "mpg": {
+      "count": 398.0,
+      "mean": 23.51,
+      "std": 7.82,
+      "min": 9.0,
+      "25%": 17.5,
+      "50%": 23.0,
+      "75%": 29.0,
+      "max": 46.6
+    },
+    "cylinders": {
+      "count": 398.0,
+      "mean": 5.45,
+      "std": 1.7,
+      "min": 3.0,
+      "25%": 4.0,
+      "50%": 4.0,
+      "75%": 8.0,
+      "max": 8.0
+    },
+    "displacement": {
+      "count": 398.0,
+      "mean": 193.43,
+      "std": 104.27,
+      "min": 68.0,
+      "25%": 104.25,
+      "50%": 148.5,
+      "75%": 262.0,
+      "max": 455.0
+    },
+    "horsepower": {
+      "count": 392.0,
+      "mean": 104.47,
+      "std": 38.49,
+      "min": 46.0,
+      "25%": 75.0,
+      "50%": 93.5,
+      "75%": 126.0,
+      "max": 230.0
+    },
+    "weight": {
+      "count": 398.0,
+      "mean": 2970.42,
+      "std": 846.84,
+      "min": 1613.0,
+      "25%": 2223.75,
+      "50%": 2803.5,
+      "75%": 3608.0,
+      "max": 5140.0
+    },
+    "acceleration": {
+      "count": 398.0,
+      "mean": 15.57,
+      "std": 2.76,
+      "min": 8.0,
+      "25%": 13.82,
+      "50%": 15.5,
+      "75%": 17.18,
+      "max": 24.8
+    },
+    "model_year": {
+      "count": 398.0,
+      "mean": 76.01,
+      "std": 3.7,
+      "min": 70.0,
+      "25%": 73.0,
+      "50%": 76.0,
+      "75%": 79.0,
+      "max": 82.0
+    }
+  },
+  "origin_counts": {
+    "usa": 249,
+    "japan": 79,
+    "europe": 70
+  },
+  "cylinders_counts": {
+    "3": 4,
+    "4": 204,
+    "5": 3,
+    "6": 84,
+    "8": 103
+  },
+  "target_correlations": {
+    "mpg": 1.0,
+    "cylinders": -0.7754,
+    "displacement": -0.8042,
+    "horsepower": -0.7784,
+    "weight": -0.8317,
+    "acceleration": 0.4203,
+    "model_year": 0.5793
+  }
+}
